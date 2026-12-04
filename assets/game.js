@@ -162,13 +162,20 @@
   }
 
   function seedEmptySeats() {
-    const idxs = state.seats.map((_, i) => i);
-    for (let i = idxs.length - 1; i > 0; i--) {
+    // Prefer at least one empty seat in 圏内 so clear is learnable
+    const ranked = state.seats
+      .map((seat, i) => ({ i, level: computeSignal(seat.x, seat.y), q: seat.quality }))
+      .sort((a, b) => b.level - a.level || b.q - a.q);
+    const chosen = new Set();
+    const inRange = ranked.filter((r) => r.level >= CLEAR_NEED);
+    if (inRange.length) chosen.add(inRange[0].i);
+    const rest = ranked.map((r) => r.i).filter((i) => !chosen.has(i));
+    for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      [rest[i], rest[j]] = [rest[j], rest[i]];
     }
-    const emptyCount = 3;
-    idxs.slice(0, emptyCount).forEach((i) => setSeatEmpty(state.seats[i], true));
+    while (chosen.size < 3 && rest.length) chosen.add(rest.pop());
+    chosen.forEach((i) => setSeatEmpty(state.seats[i], true));
   }
 
   function setSeatEmpty(seat, empty) {
@@ -229,6 +236,18 @@
     claimSeat(seat);
   }
 
+  function standUp() {
+    if (!state.seated || !state.seatId) return;
+    const seat = state.seats.find((s) => s.id === state.seatId);
+    state.seated = false;
+    state.seatId = null;
+    seatStatus.textContent = "立";
+    if (seat) {
+      seat.el.classList.remove("claimed-by-player");
+      setSeatEmpty(seat, true);
+    }
+  }
+
   function claimSeat(seat) {
     state.seated = true;
     state.seatId = seat.id;
@@ -242,7 +261,7 @@
     if (level >= CLEAR_NEED) {
       endGame(true);
     } else {
-      showToast(pick(TOASTS.seatedWeak), "bad");
+      showToast(pick(TOASTS.seatedWeak) + "（再タップで立つ）", "bad");
     }
   }
 
@@ -257,7 +276,7 @@
       x: edge ? (Math.random() < 0.5 ? 0.05 : 0.95) : rand(0.15, 0.85),
       y: edge ? rand(0.2, 0.9) : (Math.random() < 0.5 ? 0.08 : 0.95),
       target,
-      speed: rand(0.18, 0.28),
+      speed: rand(0.14, 0.22),
       el: null,
     };
     const el = document.createElement("div");
@@ -373,11 +392,20 @@
   }
 
   function onStagePointer(e) {
-    if (!state.playing || state.seated) return;
+    if (!state.playing) return;
     const point = e.touches ? e.touches[0] : e;
     if (!point) return;
     e.preventDefault();
     const p = pointerToNorm(point.clientX, point.clientY);
+
+    if (state.seated) {
+      const level = state.signalLevel;
+      if (level < CLEAR_NEED) {
+        standUp();
+        state.target = { x: p.x, y: p.y, seatId: null };
+      }
+      return;
+    }
 
     let nearest = null;
     let nearestD = 0.1;
@@ -448,7 +476,7 @@
   function scoreSeat() {
     if (!state.seated) return 0;
     const seat = state.seats.find((s) => s.id === state.seatId);
-    return seat ? seat.quality : 0;
+    return seat ? Math.min(100, seat.quality) : 0;
   }
 
   function endGame(win, reason = "") {
@@ -510,7 +538,7 @@
     state.rivals = [];
     state.signalIntegral = 0;
     state.samples = 0;
-    state.nextRivalAt = 3.2;
+    state.nextRivalAt = 5.5;
     state.lastToastAt = -10;
     state.lastOutageAt = -10;
     seatStatus.textContent = "立";

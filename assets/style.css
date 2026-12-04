@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -283,7 +287,8 @@ body {
 
 .table {
   position: absolute;
-  width: 18%;
+  width: 16%;
+  max-width: 72px;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
 }
@@ -319,8 +324,8 @@ body {
 
 .seat {
   position: absolute;
-  width: 28%;
-  height: 28%;
+  width: 26px;
+  height: 26px;
   border-radius: 40% 40% 30% 30%;
   background: var(--seat-taken);
   transform: translate(-50%, -50%);
@@ -420,8 +425,8 @@ body {
 
 .player {
   position: absolute;
-  width: 42px;
-  height: 56px;
+  width: 36px;
+  height: 48px;
   transform: translate(-50%, -70%);
   z-index: 8;
   transition: left 0.18s linear, top 0.18s linear;
@@ -487,8 +492,8 @@ body {
 
 .rival {
   position: absolute;
-  width: 34px;
-  height: 48px;
+  width: 28px;
+  height: 40px;
   transform: translate(-50%, -70%);
   z-index: 7;
   transition: left 0.25s linear, top 0.25s linear;
