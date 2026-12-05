@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="電波ゼロ。空席ひとつ。掴めるか、30秒。——朝の満員カフェでWi‑Fi探し。" />
+  <meta name="theme-color" content="#c47a3a" />
+  <title>Wi‑Fi探し — 満席でも、電波はある</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="cafe-bg" aria-hidden="true">
+      <div class="sky-glow"></div>
+      <div class="window-pane"></div>
+      <div class="window-mullion"></div>
+      <div class="sun-shaft shaft-a"></div>
+      <div class="sun-shaft shaft-b"></div>
+      <div class="counter-bar"></div>
+      <div class="steam steam-1"></div>
+      <div class="steam steam-2"></div>
+      <div class="steam steam-3"></div>
+      <div class="floor-grain"></div>
+    </div>
+
+    <header class="hud" id="hud" hidden>
+      <div class="hud-block">
+        <span class="hud-label">残り</span>
+        <span class="hud-value" id="timer">30.0</span>
+      </div>
+      <div class="hud-block hud-signal">
+        <div class="signal-meter" aria-label="電波">
+          <span class="bar" data-n="1"></span>
+          <span class="bar" data-n="2"></span>
+          <span class="bar" data-n="3"></span>
+          <span class="bar" data-n="4"></span>
+        </div>
+        <span class="signal-label" id="signalLabel">圏外</span>
+      </div>
+      <div class="hud-block hud-right">
+        <span class="hud-label">席</span>
+        <span class="hud-value" id="seatStatus">立</span>
+      </div>
+    </header>
+
+    <main class="stage" id="stage" aria-label="カフェフロア">
+      <div id="tables" class="tables"></div>
+      <div id="routers" class="routers"></div>
+      <div id="rivals" class="rivals"></div>
+      <div id="player" class="player" hidden>
+        <div class="player-body"></div>
+        <div class="player-phone"></div>
+        <div class="player-label">わたし</div>
+      </div>
+      <div id="toast" class="toast" hidden></div>
+    </main>
+
+    <p class="play-hint" id="playHint" hidden>タップで移動・空席を狙う</p>
+
+    <section class="panel title-panel" id="titlePanel">
+      <div class="hook-row" aria-hidden="true">
+        <div class="hook-badge outage">
+          <span class="hook-icon wifi-x"></span>
+          <span>圏外</span>
+        </div>
+        <div class="hook-badge full">
+          <span class="hook-stamp">満席</span>
+        </div>
+      </div>
+      <p class="eyebrow">街あるある・30秒</p>
+      <h1 class="title">Wi‑Fi探し</h1>
+      <p class="tagline">満席でも、電波はある</p>
+      <p class="pitch">電波ゼロ。空席ひとつ。掴めるか、30秒。</p>
+      <p class="howto">タップで移動。圏内の空席に座れ。席だけ圏外なら再タップで立て直せる。</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnStart">席を探す</button>
+      </div>
+      <p class="hint">PC: クリック／矢印キー　／　スマホ: タップで移動</p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" hidden>
+      <p class="result-kicker" id="resultKicker">結果</p>
+      <h2 class="result-title" id="resultTitle">圏外のまま…</h2>
+      <p class="result-line" id="resultLine"></p>
+      <dl class="stats">
+        <div>
+          <dt>確保</dt>
+          <dd><span id="statTime">0.0</span>秒</dd>
+        </div>
+        <div>
+          <dt>接続安定</dt>
+          <dd id="statSignal">0</dd>
+        </div>
+        <div>
+          <dt>席スコア</dt>
+          <dd id="statSeat">0</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnRetry">もう一回</button>
+        <button type="button" class="btn ghost" id="btnTitle">タイトルへ</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/game.js"></script>
+</body>
+</html>
